@@ -36,6 +36,7 @@ exclude:
   - .ruby-version
   - vendor
   - .bundle
+  - editor-src
 
 # Used for the "Edit this page on GitHub" link
 repository: RedbrickIT/rdbrckit-documentation
