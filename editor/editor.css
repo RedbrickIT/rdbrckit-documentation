@@ -535,15 +535,57 @@
   .editor-canvas { padding: 24px 16px 48px; }
 }
 
-@media (max-width: 640px) {
-  .editor-page-sheet { padding: 28px 20px; border-radius: 8px; }
-  .doc-title { font-size: 1.85rem; }
-  .editor-toolbar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 6px 8px;
-    scrollbar-width: none;
+/* Phones: the editor is desktop-only, so show a message instead.
+   Keep 768px in step with the script loader at the bottom of index.html. */
+
+.editor-unsupported { display: none; }
+
+@media (max-width: 767px) {
+  .editor-toolbar-wrap,
+  .editor-shell,
+  .dialog { display: none !important; }
+
+  .editor-page { background: var(--bg); }
+
+  .editor-unsupported {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--topbar-height));
+    min-height: calc(100dvh - var(--topbar-height));
+    padding: 32px 24px 64px;
   }
-  .editor-toolbar .tb-btn[data-tooltip]:hover::after { display: none; }
-  .tb-group + .tb-group { margin-left: 2px; padding-left: 4px; }
+
+  .editor-unsupported-card {
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .editor-unsupported-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    color: var(--text-faint);
+  }
+
+  .editor-unsupported h1 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .editor-unsupported p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+  }
+
+  .editor-unsupported .editor-unsupported-hint {
+    margin-bottom: 28px;
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+
+  .editor-unsupported .btn { text-decoration: none; }
 }

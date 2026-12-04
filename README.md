@@ -70,6 +70,8 @@ To build the static site without serving it, run `bundle exec jekyll build`. The
 
 A WYSIWYG editor for writing pages lives at `/editor/` on the site (e.g. <http://localhost:4000/editor/>). Nothing on the site links to it, and it's marked `noindex`, so people only find it if they're given the URL.
 
+The editor is desktop-only. In windows narrower than 768px (phones, or a very narrow desktop window) the page shows a message saying so instead, and the editor's script isn't downloaded. Widening the window loads the editor without a reload. The 768px width is set in two places that must match: the `@media` rule for `.editor-unsupported` in `editor/editor.css`, and the script loader at the bottom of `editor/index.html`.
+
 It supports every format the site renders: headings, bold, italic, strikethrough, inline code, keyboard keys, links, bulleted/numbered/check lists, quotes, note/tip/warning callouts, code blocks with a language, tables, images and dividers. The panel on the right sets the file name, `nav_order` and `nav_exclude`, and the Markdown tab shows the exact output.
 
 - **Download** gives a `.md` file. If the page has uploaded or pasted images, it gives a `.zip` containing the `.md` file and an `images/` folder instead; unzip it into the folder under `docs/` where the page belongs.

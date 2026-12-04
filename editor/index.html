@@ -36,6 +36,16 @@ sitemap: false
     </button>
   </header>
 
+  <main class="editor-unsupported">
+    <div class="editor-unsupported-card">
+      <svg class="editor-unsupported-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <h1>The editor is only available on desktop</h1>
+      <p>Writing and exporting documentation pages needs a larger screen. Open this page on a computer to use the editor.</p>
+      <p class="editor-unsupported-hint">Already on a computer? Make the browser window wider.</p>
+      <a class="btn" href="{{ '/' | relative_url }}">Go to IT Documentation</a>
+    </div>
+  </main>
+
   <div class="editor-toolbar-wrap">
     <div class="editor-toolbar" id="toolbar" role="toolbar" aria-label="Formatting"></div>
     <div class="context-bar" id="context-bar" hidden></div>
@@ -144,6 +154,23 @@ sitemap: false
   <input type="file" id="image-input" accept="image/*" hidden>
 
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
-  <script src="{{ '/editor/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script>
+    // The editor is desktop-only. Its script is only downloaded once the window is
+    // desktop-sized (768px or wider), so phones never load it. Keep the width in
+    // step with the @media rule for .editor-unsupported in editor.css.
+    (function () {
+      var desktop = window.matchMedia("(min-width: 768px)");
+      var loaded = false;
+      function load() {
+        if (loaded || !desktop.matches) return;
+        loaded = true;
+        var s = document.createElement("script");
+        s.src = "{{ '/editor/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}";
+        document.body.appendChild(s);
+      }
+      load();
+      desktop.addEventListener("change", load);
+    })();
+  </script>
 </body>
 </html>
