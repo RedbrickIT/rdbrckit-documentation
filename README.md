@@ -1,0 +1,69 @@
+# Redbrick IT Docs
+
+Processes and guides from the Redbrick IT team, published as a [Jekyll](https://jekyllrb.com) site. All content is plain Markdown in the `docs/` folder.
+
+## Adding a page
+
+1. Create a `.md` file anywhere under `docs/`, e.g. `docs/accounts/mfa-setup.md`.
+2. Start it with a `# Heading`. That heading is the page title and its name in the sidebar.
+3. Commit it. No front matter or config changes are needed.
+
+Each folder inside `docs/` becomes a sidebar section, named after the folder. The full guide, covering images, ordering and callouts, is on the site itself at [docs/writing-documentation.md](docs/writing-documentation.md).
+
+### Images
+
+Put images in an `images/` folder next to the page and use a relative path:
+
+```markdown
+![Description of the image](images/screenshot.png)
+```
+
+## Running the site locally
+
+### One-time setup (macOS)
+
+The site needs Ruby 3.4, installed through [Homebrew](https://brew.sh):
+
+```bash
+brew install ruby@3.4
+```
+
+Homebrew's Ruby has to come before the macOS system Ruby on your `PATH`. Add this line to `~/.zprofile`, then open a new terminal:
+
+```bash
+export PATH="/opt/homebrew/opt/ruby@3.4/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:$PATH"
+```
+
+Check that `ruby -v` reports 3.4. Then install the site's gems into `vendor/bundle` from the project folder:
+
+```bash
+bundle config set --local path vendor/bundle
+bundle install
+```
+
+### Start the dev server
+
+```bash
+bundle exec jekyll serve --livereload
+```
+
+Open <http://localhost:4000>. Pages rebuild and the browser refreshes when you save a file. Changes to `_config.yml` need a server restart.
+
+To build the static site without serving it, run `bundle exec jekyll build`. The output goes to `_site/`.
+
+## Project layout
+
+| Path | What it is |
+| --- | --- |
+| `docs/` | All documentation pages (Markdown) and their images |
+| `index.md` | The home page |
+| `_config.yml` | Site settings: title, description, `baseurl`, GitHub repository |
+| `_layouts/doc.html` | The page template: top bar, sidebar and content area |
+| `_includes/nav.html` | Builds the sidebar from the files in `docs/` |
+| `_includes/wordmark.svg` | The Redbrick wordmark. It uses `currentColor` so it matches the theme |
+| `assets/css/site.css` | All styles. Colours for both themes are CSS variables at the top |
+| `assets/js/site.js` | Theme toggle, mobile menu and heading links |
+
+## Hosting
+
+`jekyll build` produces a plain static site in `_site/` that any static host can serve. If the site will be served from a sub-path (for example a GitHub Pages project site at `/rdbrckit-documentation/`), set `baseurl` in `_config.yml` to that path.
