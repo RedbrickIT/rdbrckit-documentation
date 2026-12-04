@@ -57,7 +57,7 @@ To build the static site without serving it, run `bundle exec jekyll build`. The
 | --- | --- |
 | `docs/` | All documentation pages (Markdown) and their images |
 | `index.md` | The home page |
-| `_config.yml` | Site settings: title, description, `baseurl`, GitHub repository |
+| `_config.yml` | Site settings: title, description, `baseurl` |
 | `_layouts/doc.html` | The page template: top bar, sidebar and content area |
 | `_includes/nav.html` | Builds the sidebar from the files in `docs/` |
 | `_includes/wordmark.svg` | The Redbrick wordmark. It uses `currentColor` so it matches the theme |
