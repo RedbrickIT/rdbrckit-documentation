@@ -45,11 +45,6 @@
         {% if page.title and page.hide_title != true %}<h1>{{ page.title }}</h1>{% endif %}
         {{ content }}
       </article>
-      {% if site.repository and page.path %}
-      <footer class="page-footer">
-        <a href="https://github.com/{{ site.repository }}/blob/{{ site.branch | default: 'main' }}/{{ page.path }}">Edit this page on GitHub</a>
-      </footer>
-      {% endif %}
     </main>
   </div>
 

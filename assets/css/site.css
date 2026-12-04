@@ -482,20 +482,6 @@ a { color: var(--link); }
   text-align: center;
 }
 
-/* Page footer */
-
-.page-footer {
-  margin-top: 64px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 14px;
-}
-.page-footer a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-.page-footer a:hover { color: var(--accent); }
-
 /* Syntax highlighting (Rouge) -------------------------------------------- */
 
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .ch, .highlight .cd { color: var(--hl-comment); font-style: italic; }
