@@ -1,0 +1,176 @@
+---
+layout: null
+nav_exclude: true
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editor | {{ site.title }}</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/editor/editor.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="editor-page">
+  <header class="topbar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include wordmark.svg %}
+      <span class="brand-label">IT Documentation</span>
+    </a>
+    <span class="editor-badge">Editor</span>
+    <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main class="editor-unsupported">
+    <div class="editor-unsupported-card">
+      <svg class="editor-unsupported-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <h1>The editor is only available on desktop</h1>
+      <p>Writing and exporting documentation pages needs a larger screen. Open this page on a computer to use the editor.</p>
+      <p class="editor-unsupported-hint">Already on a computer? Make the browser window wider.</p>
+      <a class="btn" href="{{ '/' | relative_url }}">Go to IT Documentation</a>
+    </div>
+  </main>
+
+  <div class="editor-toolbar-wrap">
+    <div class="editor-toolbar" id="toolbar" role="toolbar" aria-label="Formatting"></div>
+    <div class="context-bar" id="context-bar" hidden></div>
+  </div>
+
+  <div class="editor-shell">
+    <main class="editor-canvas">
+      <div class="editor-page-sheet">
+        <textarea id="doc-title" class="doc-title" rows="1" placeholder="Page title" aria-label="Page title" spellcheck="true"></textarea>
+        <div id="editor" class="editor-body"></div>
+      </div>
+    </main>
+
+    <aside class="editor-panel" aria-label="Document">
+      <div class="panel-tabs" role="tablist">
+        <button type="button" role="tab" class="panel-tab is-active" id="tab-page" aria-controls="panel-page" aria-selected="true">Page</button>
+        <button type="button" role="tab" class="panel-tab" id="tab-markdown" aria-controls="panel-markdown" aria-selected="false">Markdown</button>
+      </div>
+
+      <section class="panel-body" id="panel-page" role="tabpanel" aria-labelledby="tab-page">
+        <div class="panel-actions">
+          <button type="button" class="btn" id="btn-new">New</button>
+          <button type="button" class="btn" id="btn-open">Open…</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">File name</span>
+          <span class="input-suffix">
+            <input type="text" id="file-name" autocomplete="off" spellcheck="false">
+            <span>.md</span>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Sidebar order <span class="field-optional">optional</span></span>
+          <input type="number" id="nav-order" min="0" step="1" inputmode="numeric">
+          <span class="field-hint">Lower numbers appear first. Leave blank to sort by title.</span>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="nav-exclude">
+          <span>Hide from the sidebar</span>
+        </label>
+
+        <div class="export">
+          <button type="button" class="btn btn-primary" id="btn-download">Download</button>
+          <button type="button" class="btn" id="btn-copy">Copy Markdown</button>
+          <p class="field-hint" id="export-hint"></p>
+        </div>
+
+        <p class="save-status" id="save-status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel-body" id="panel-markdown" role="tabpanel" aria-labelledby="tab-markdown" hidden>
+        <pre class="markdown-output" id="markdown-output"></pre>
+      </section>
+    </aside>
+  </div>
+
+  <dialog class="dialog" id="link-dialog">
+    <form method="dialog" class="dialog-form">
+      <h2 class="dialog-title">Link</h2>
+      <label class="field">
+        <span class="field-label">URL</span>
+        <input type="text" name="href" required placeholder="https://… or ../accounts/password-resets.html" autocomplete="off" spellcheck="false">
+        <span class="field-hint">To link another page on this site, use its path relative to this page, ending in .html.</span>
+      </label>
+      <label class="field" data-link-text>
+        <span class="field-label">Text</span>
+        <input type="text" name="text" autocomplete="off">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" value="remove" data-link-remove>Remove link</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" value="cancel" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="image-dialog">
+    <form method="dialog" class="dialog-form">
+      <h2 class="dialog-title">Insert image</h2>
+      <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="Choose an image file">
+        <img alt="" data-preview hidden>
+        <span data-dropzone-label>Drop an image here, or <u>choose a file</u></span>
+      </div>
+      <p class="dialog-or">or</p>
+      <label class="field">
+        <span class="field-label">Image URL</span>
+        <input type="url" name="url" placeholder="https://…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="field-label">Alt text</span>
+        <input type="text" name="alt" placeholder="Describe the image for people who can't see it" autocomplete="off">
+      </label>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" value="cancel" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" value="insert">Insert</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="open-input" accept=".md,.markdown,.zip,text/markdown,application/zip" hidden>
+  <input type="file" id="image-input" accept="image/*" hidden>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  <script>
+    // The editor is desktop-only. Its script is only downloaded once the window is
+    // desktop-sized (768px or wider), so phones never load it. Keep the width in
+    // step with the @media rule for .editor-unsupported in editor.css.
+    (function () {
+      var desktop = window.matchMedia("(min-width: 768px)");
+      var loaded = false;
+      function load() {
+        if (loaded || !desktop.matches) return;
+        loaded = true;
+        var s = document.createElement("script");
+        s.src = "{{ '/editor/editor.js' | relative_url }}?v={{ site.time | date: '%s' }}";
+        document.body.appendChild(s);
+      }
+      load();
+      desktop.addEventListener("change", load);
+    })();
+  </script>
+</body>
+</html>

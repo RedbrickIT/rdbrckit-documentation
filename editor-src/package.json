@@ -1,0 +1,26 @@
+{
+  "name": "rdbrckit-docs-editor",
+  "private": true,
+  "description": "Source for the visual Markdown editor served at /editor/. The built bundle is committed to editor/editor.js.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-blockquote": "3.35.1",
+    "@tiptap/extension-image": "3.35.1",
+    "@tiptap/extension-list": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "fflate": "0.8.3",
+    "lucide": "1.87.0",
+    "marked": "18.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
