@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" font-family="Inter, system-ui, sans-serif">
+  <rect width="720" height="160" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a8580"/>
+    </marker>
+  </defs>
+  <g font-size="15" font-weight="600" fill="#1c1917" text-anchor="middle">
+    <rect x="20" y="50" width="140" height="60" rx="10" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1.5"/>
+    <text x="90" y="85">Manager request</text>
+    <rect x="200" y="50" width="140" height="60" rx="10" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1.5"/>
+    <text x="270" y="85">IT review</text>
+    <rect x="380" y="50" width="140" height="60" rx="10" fill="#fdf0ee" stroke="#b42318" stroke-width="1.5"/>
+    <text x="450" y="85" fill="#b42318">Provision</text>
+    <rect x="560" y="50" width="140" height="60" rx="10" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1.5"/>
+    <text x="630" y="85">Confirm access</text>
+  </g>
+  <g stroke="#8a8580" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="162" y1="80" x2="196" y2="80"/>
+    <line x1="342" y1="80" x2="376" y2="80"/>
+    <line x1="522" y1="80" x2="556" y2="80"/>
+  </g>
+</svg>
