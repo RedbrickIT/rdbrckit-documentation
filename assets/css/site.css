@@ -147,8 +147,7 @@ a { color: var(--link); }
 
 .wordmark {
   display: block;
-  height: 20px;
-  max-height: 24px;
+  height: 16px;
   width: auto;
 }
 
