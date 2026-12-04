@@ -1,0 +1,41 @@
+{%- comment -%}
+  Builds the sidebar from every Markdown page under docs/.
+  - Files directly in docs/ appear at the top level.
+  - Each sub-folder of docs/ becomes a section, named after the folder
+    (or after the folder's index.md title, if it has one).
+  - Pages are sorted by `nav_order` (if set in front matter), then by title.
+  - Set `nav_exclude: true` in a page's front matter to hide it.
+{%- endcomment -%}
+{%- assign doc_pages = site.pages | where_exp: "p", "p.dir contains '/docs/'" | where_exp: "p", "p.nav_exclude != true" -%}
+
+<nav class="nav" aria-label="Documentation">
+  <ul class="nav-list">
+    <li><a class="nav-link{% if page.url == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}">Home</a></li>
+    {%- assign top_level = doc_pages | where: "dir", "/docs/" -%}
+    {%- include nav-pages.html pages=top_level -%}
+  </ul>
+
+  {%- assign sections = doc_pages | where_exp: "p", "p.dir != '/docs/'" | group_by: "dir" | sort: "name" -%}
+  {%- for section in sections -%}
+    {%- assign section_index = section.items | where: "name", "index.md" | first -%}
+    {%- if section_index -%}
+      {%- assign section_title = section_index.title -%}
+    {%- else -%}
+      {%- assign section_title = section.name | remove_first: "/docs/" | split: "/" | last | replace: "-", " " | replace: "_", " " | capitalize -%}
+    {%- endif -%}
+    {%- assign section_pages = section.items | where_exp: "p", "p.name != 'index.md'" -%}
+    <details class="nav-section" open>
+      <summary class="nav-section-title">
+        {%- if section_index -%}
+          <a class="{% if page.url == section_index.url %}is-active{% endif %}" href="{{ section_index.url | relative_url }}">{{ section_title }}</a>
+        {%- else -%}
+          <span>{{ section_title }}</span>
+        {%- endif -%}
+        <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <ul class="nav-list">
+        {%- include nav-pages.html pages=section_pages -%}
+      </ul>
+    </details>
+  {%- endfor -%}
+</nav>

@@ -1,0 +1,7 @@
+{%- comment -%} Renders a sorted list of page links: pages with nav_order first, then the rest by title. {%- endcomment -%}
+{%- assign ordered = include.pages | where_exp: "p", "p.nav_order != nil" | sort: "nav_order" -%}
+{%- assign unordered = include.pages | where_exp: "p", "p.nav_order == nil" | sort_natural: "title" -%}
+{%- assign sorted_pages = ordered | concat: unordered -%}
+{%- for p in sorted_pages -%}
+  <li><a class="nav-link{% if page.url == p.url %} is-active{% endif %}" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | default: p.name }}</a></li>
+{%- endfor -%}
