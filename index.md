@@ -1,4 +1,4 @@
-# Redbrick IT Docs
+# Redbrick IT Documentation
 
 Processes and guides from the Redbrick IT team. Pick a topic from the sidebar, or start with one of these:
 

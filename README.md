@@ -1,4 +1,4 @@
-# Redbrick IT Docs
+# Redbrick IT Documentation
 
 Processes and guides from the Redbrick IT team, published as a [Jekyll](https://jekyllrb.com) site. All content is plain Markdown in the `docs/` folder.
 
